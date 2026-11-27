@@ -1,0 +1,45 @@
+name: إضافة مؤشر
+description: رقم جديد لقاعدة المعطيات، بمصدره وسنته ووضعه
+title: "[مؤشر] "
+labels: ["indicateur"]
+body:
+  - type: markdown
+    attributes:
+      value: "مبدأ القاعدة: كل رقم بمصدره وسنته ووضعه. يراجع المنسق الطلب ثم يضيفه إلى ملف data/indicateurs.csv."
+  - type: dropdown
+    id: secteur
+    attributes:
+      label: القطاع
+      options: ["الماء", "النقل واللوجستيك", "الطاقة", "الخدمات الاجتماعية", "قضايا أفقية", "أخرى"]
+    validations: { required: true }
+  - type: input
+    id: indicateur
+    attributes: { label: المؤشر, placeholder: "مثال: نسبة الربط بالماء الشروب في العالم القروي" }
+    validations: { required: true }
+  - type: input
+    id: valeur
+    attributes: { label: القيمة والوحدة, placeholder: "مثال: 98 في المائة" }
+    validations: { required: true }
+  - type: input
+    id: annee
+    attributes: { label: السنة, placeholder: "سنة المعطى، لا سنة النشر" }
+    validations: { required: true }
+  - type: input
+    id: perimetre
+    attributes: { label: المجال, placeholder: "وطني، جهة، إقليم، جماعة…" }
+  - type: input
+    id: source
+    attributes: { label: المصدر, placeholder: "الوثيقة والجهة المصدرة والصفحة" }
+    validations: { required: true }
+  - type: input
+    id: lien
+    attributes: { label: رابط المصدر }
+  - type: dropdown
+    id: statut
+    attributes:
+      label: الوضع
+      options: ["معطى رسمي", "حساب", "تقدير", "إسقاط", "غير متوفر"]
+    validations: { required: true }
+  - type: textarea
+    id: notes
+    attributes: { label: ملاحظات, description: "طريقة الحساب أو الفرضيات إن كان الرقم حسابا أو تقديرا" }

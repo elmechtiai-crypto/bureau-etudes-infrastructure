@@ -1,0 +1,25 @@
+name: بطاقة قراءة
+description: نصف صفحة في خمسة عناصر، تُعرض في القراءة المشتركة
+title: "[قراءة] "
+labels: ["lecture"]
+body:
+  - type: input
+    id: document
+    attributes: { label: الوثيقة, placeholder: "العنوان، الجهة المصدرة، السنة، الرابط" }
+    validations: { required: true }
+  - type: textarea
+    id: idee
+    attributes: { label: 1. الفكرة الرئيسية }
+    validations: { required: true }
+  - type: textarea
+    id: donnees
+    attributes: { label: 2. المعطيات المفيدة، بمصدرها وسنتها }
+  - type: textarea
+    id: critique
+    attributes: { label: "3. ما تفترضه الوثيقة أو تدافع عنه: القراءة النقدية" }
+  - type: textarea
+    id: lien
+    attributes: { label: 4. الصلة بموضوع المكتب }
+  - type: textarea
+    id: question
+    attributes: { label: 5. سؤال للنقاش }

@@ -1,0 +1,51 @@
+name: إضافة مشروع
+description: مشروع بنية تحتية لقاعدة المعطيات
+title: "[مشروع] "
+labels: ["projet"]
+body:
+  - type: markdown
+    attributes:
+      value: "يراجع المنسق الطلب ثم يضيفه إلى ملف data/projets.csv."
+  - type: dropdown
+    id: secteur
+    attributes:
+      label: القطاع
+      options: ["الماء", "النقل واللوجستيك", "الطاقة", "الخدمات الاجتماعية", "قضايا أفقية", "أخرى"]
+    validations: { required: true }
+  - type: input
+    id: projet
+    attributes: { label: المشروع }
+    validations: { required: true }
+  - type: input
+    id: region
+    attributes: { label: الجهة أو المجال }
+  - type: input
+    id: maitre
+    attributes: { label: صاحب المشروع, placeholder: "الوزارة أو المؤسسة العمومية أو الجماعة…" }
+  - type: input
+    id: cout
+    attributes: { label: الكلفة (مليون درهم) }
+  - type: input
+    id: dates
+    attributes: { label: سنة الانطلاق وسنة الانتهاء, placeholder: "مثال: 2022 – 2027" }
+  - type: dropdown
+    id: etat
+    attributes:
+      label: الحالة
+      options: ["مبرمج", "في طور الإنجاز", "منجز", "متوقف", "غير معروف"]
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: المصدر }
+    validations: { required: true }
+  - type: input
+    id: lien
+    attributes: { label: رابط المصدر }
+  - type: dropdown
+    id: statut
+    attributes:
+      label: وضع الأرقام
+      options: ["معطى رسمي", "حساب", "تقدير", "إسقاط", "غير متوفر"]
+  - type: textarea
+    id: notes
+    attributes: { label: ملاحظات }
