@@ -1,0 +1,26 @@
+name: اقتراح موضوع
+description: موضوع جديد لقائمة المواضيع، محدود بقطاع ومجال وفترة
+title: "[موضوع] "
+labels: ["sujet"]
+body:
+  - type: dropdown
+    id: categorie
+    attributes:
+      label: الفئة
+      options: ["الماء", "النقل واللوجستيك", "الطاقة", "الخدمات الاجتماعية", "قضايا أفقية"]
+    validations: { required: true }
+  - type: input
+    id: sujet
+    attributes: { label: الموضوع, placeholder: "القطاع، المجال، الفترة" }
+    validations: { required: true }
+  - type: textarea
+    id: question
+    attributes: { label: السؤال الذي تجيب عنه الورقة }
+  - type: dropdown
+    id: donnees
+    attributes:
+      label: توفر المعطيات (تقدير أولي)
+      options: ["عمومية ومتاحة", "جزئية", "صعبة المنال"]
+  - type: textarea
+    id: sources
+    attributes: { label: المصادر المحتملة }

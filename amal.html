@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>العمل المشترك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="kicker">التنظيم</p>
+    <h1 class="h1s">العمل المشترك</h1>
+    <p class="sub">الإيقاع: اجتماع عن بعد كل أسبوعين. تُسجَّل هنا الاجتماعات وخلاصاتها، والمهام ومن يتكفل بها.</p>
+    <div id="work"></div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>تنظيم النواة</h2>
+    <div class="org">
+      <article class="card dark"><h3>النواة</h3><p>ثلاثة أعضاء، ويُستقطب عضو أو عضوان.</p></article>
+      <article class="card"><h3>المنسق</h3><p>يُعيَّن من بين الأعضاء. يدعو إلى الاجتماعات، ويحفظ الملف المشترك، ويتابع التقدم، ويراجع الاستمارات قبل إضافتها إلى القاعدة.</p></article>
+      <article class="card dashed"><h3>مواكبة</h3><p>ذوو الخبرة يرافقون النواة ويراجعون الأوراق.</p></article>
+    </div>
+    <div class="grid3 mt">
+      <article class="card"><h3>القراءة المشتركة</h3><p>عرض الوثائق وبطاقات القراءة.</p></article>
+      <article class="card"><h3>المعطيات والتحليل</h3><p>قاعدة المعطيات والتحقق من الأرقام.</p></article>
+      <article class="card"><h3>البحث والكتابة</h3><p>الأوراق ومراجعتها.</p></article>
+    </div>
+    <p class="note">الأقطاب الثلاثة مقترح من اجتماع 13 نونبر، وليست هيكلا معتمدا.</p>
+    <div class="card mt">
+      <h3>استقطاب عضو أو عضوين</h3>
+      <p><b>الكفاءات المطلوبة:</b> الخبرة التقنية، والقراءة الاقتصادية، والثقافة المالية، ومعرفة إعداد المشاريع وتمويلها.</p>
+      <p><b>شرط الانضمام:</b> الالتزام بالإنتاج لا الحضور فقط: حضور الاجتماعات، وتلخيص وثيقة، وكتابة ورقة.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="assets/common.js"></script>
+<script>
+function meetings(p) {
+  const list = el("div", "meetings"); p.appendChild(list);
+  load("data/reunions.csv").then(({ data }) => {
+    data.slice().reverse().forEach(d => {
+      const m = el("article", "meeting");
+      const h = el("div", "m-head");
+      h.appendChild(el("b", null, d["التاريخ"] ? fmtDate(d["التاريخ"]) : "التاريخ يُحدد"));
+      h.appendChild(el("span", "muted", d["النوع"]));
+      h.appendChild(tag(d["الحالة"]));
+      m.appendChild(h);
+      if (d["جدول الأعمال"]) {
+        m.appendChild(el("h4", null, "جدول الأعمال"));
+        const ul = el("ul", "plain");
+        d["جدول الأعمال"].split("؛").forEach(x => x.trim() && ul.appendChild(el("li", null, x.trim())));
+        m.appendChild(ul);
+      }
+      if (d["الخلاصات"]) {
+        m.appendChild(el("h4", null, "الخلاصات"));
+        const ul = el("ul", "plain");
+        d["الخلاصات"].split("؛").forEach(x => x.trim() && ul.appendChild(el("li", null, x.trim())));
+        m.appendChild(ul);
+      }
+      list.appendChild(m);
+    });
+  }).catch(() => list.appendChild(el("p", "empty", "تعذر تحميل الاجتماعات.")));
+  const a = el("div", "db-actions mt");
+  a.appendChild(link("تعديل ملف الاجتماعات على GitHub ↗", GH + "/edit/main/data/reunions.csv", true)).className = "btn";
+  p.appendChild(a);
+}
+tabs(document.getElementById("work"), [
+  { id: "taches", label: "المهام", build: p => dataTable(p, {
+      file: "data/taches.csv", filters: ["المحور", "الحالة"], tags: ["الحالة"] }) },
+  { id: "reunions", label: "الاجتماعات", build: meetings },
+]);
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>الأوراق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="kicker">البحث والكتابة</p>
+    <h1 class="h1s">الأوراق</h1>
+    <p class="sub">ورقة لكل موضوع، من 4 إلى 6 صفحات، محدودة بقطاع ومجال وفترة، ومكتوبة وفق الشبكة المشتركة.</p>
+
+    <h2 class="h2s">مسار الورقة</h2>
+    <ol class="path">
+      <li><b>اختيار الموضوع</b><span>قطاع ومجال وفترة محددة</span></li>
+      <li><b>جمع المراجع والمعطيات</b><span>كل رقم بمصدره وسنته</span></li>
+      <li><b>الوصف والتحليل</b><span>وفق الشبكة المشتركة</span></li>
+      <li><b>ورقة أولى</b><span>من 4 إلى 6 صفحات</span></li>
+      <li><b>النقاش الجماعي</b><span>عرض الورقة في الاجتماع</span></li>
+      <li><b>ورقة مراجَعة</b><span>تُستكمل عند الحاجة ثم تُعتمد</span></li>
+    </ol>
+    <div class="actions mt">
+      <a class="btn primary" href="lire.html?f=awraq%2F_modele.md">نموذج الورقة</a>
+      <a class="btn" href="https://github.com/elmechtiai-crypto/bureau-etudes-infrastructure/tree/main/awraq" target="_blank" rel="noopener">مجلد الأوراق ↗</a>
+      <a class="btn" href="https://github.com/elmechtiai-crypto/bureau-etudes-infrastructure/issues/new?template=sujet.yml" target="_blank" rel="noopener">اقتراح موضوع ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>المواضيع وحالتها</h2>
+    <p class="sub">توفر المعطيات (تقدير أولي): <span class="dots d3"></span> عمومية ومتاحة · <span class="dots d2"></span> جزئية · <span class="dots d1"></span> صعبة المنال.</p>
+    <div class="stages" id="stages"></div>
+    <div id="views"></div>
+  </div>
+</section>
+
+</main>
+<script src="assets/common.js"></script>
+<script>
+(async function () {
+  const stagesBox = document.getElementById("stages");
+  let data = [];
+  try { data = (await load("data/sujets.csv")).data; } catch (e) {}
+
+  // Compteur par etape
+  STAGES.forEach(s => {
+    const n = data.filter(d => d["الحالة"] === s).length;
+    const d = el("div", "stage-c" + (n ? "" : " zero"));
+    d.appendChild(el("b", null, n));
+    d.appendChild(el("span", null, s));
+    stagesBox.appendChild(d);
+  });
+
+  function board(panel) {
+    const box = el("div", "topics");
+    const cats = [...new Set(data.map(d => d["الفئة"]))];
+    cats.forEach((c, k) => {
+      const col = el("div", "cat c" + (k % 5));
+      col.appendChild(el("h3", null, c));
+      data.filter(d => d["الفئة"] === c).forEach(d => {
+        const t = el("div", "topic");
+        t.appendChild(el("div", null, d["الموضوع"]));
+        const m = el("div", "meta");
+        const n = parseInt(d["توفر المعطيات"], 10) || 0;
+        const dots = el("span", "dots d" + Math.min(3, Math.max(1, n)));
+        dots.title = ["", "صعبة المنال", "جزئية", "عمومية ومتاحة"][n] || "";
+        m.appendChild(dots);
+        m.appendChild(tag(d["الحالة"] || "مقترح"));
+        t.appendChild(m);
+        if (d["الكاتب"] || d["الورقة"]) {
+          const w = el("div", "meta");
+          w.appendChild(el("span", null, d["الكاتب"] || ""));
+          if (d["الورقة"]) { const f = fileHref(d["الورقة"]); w.appendChild(link(f.label, f.href, f.ext)); }
+          t.appendChild(w);
+        }
+        col.appendChild(t);
+      });
+      box.appendChild(col);
+    });
+    if (!data.length) box.appendChild(el("p", "empty", "تعذر تحميل قائمة المواضيع."));
+    panel.appendChild(box);
+  }
+
+  tabs(document.getElementById("views"), [
+    { id: "fiat", label: "حسب الفئة", build: board },
+    { id: "jadwal", label: "جدول", build: p => dataTable(p, {
+        file: "data/sujets.csv", filters: ["الفئة", "الحالة"], tags: ["الحالة"], links: ["الورقة"], form: "sujet.yml" }) },
+  ]);
+})();
+</script>
+</body>
+</html>

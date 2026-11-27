@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>قاعدة المعطيات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="kicker">المعطيات والتحليل</p>
+    <h1 class="h1s">قاعدة المعطيات</h1>
+    <p class="sub">مبدأ القاعدة: كل رقم بمصدره وسنته ووضعه. الملفات محفوظة في المستودع بصيغة CSV، تُفتح في Excel وتُعدَّل على GitHub.</p>
+    <div id="db"></div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap">
+    <h2>قواعد الإدخال</h2>
+    <div class="grid3">
+      <article class="card"><h3>المصدر والسنة</h3><p>اذكر الوثيقة والجهة والصفحة، وسنة المعطى لا سنة النشر. أضف الرابط إن وُجد.</p></article>
+      <article class="card"><h3>الوضع</h3><p><span class="tag t-official">معطى رسمي</span> <span class="tag t-calc">حساب</span> <span class="tag t-estim">تقدير</span> <span class="tag t-proj">إسقاط</span> <span class="tag t-na">غير متوفر</span><br>الحساب والتقدير تُذكر طريقتهما في «ملاحظات».</p></article>
+      <article class="card"><h3>الكتابة</h3><p>أرقام لاتينية، بلا فواصل آلاف، والفاصلة العشرية نقطة: 1250.5. المعرف فريد: I001، P001.</p></article>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="assets/common.js"></script>
+<script>
+tabs(document.getElementById("db"), [
+  { id: "indicateurs", label: "المؤشرات", build: p => dataTable(p, {
+      file: "data/indicateurs.csv", filters: ["القطاع", "الوضع"], tags: ["الوضع"], links: ["رابط المصدر"], form: "indicateur.yml" }) },
+  { id: "projets", label: "المشاريع", build: p => dataTable(p, {
+      file: "data/projets.csv", filters: ["القطاع", "الحالة"], tags: ["الحالة", "الوضع"], links: ["رابط المصدر"], form: "projet.yml" }) },
+]);
+</script>
+</body>
+</html>

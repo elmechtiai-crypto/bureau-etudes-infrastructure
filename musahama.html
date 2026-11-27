@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>دليل المساهمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+
+<section class="sec">
+  <div class="wrap narrow">
+    <p class="kicker">للأعضاء والمتعاونين</p>
+    <h1 class="h1s">دليل المساهمة</h1>
+    <p class="sub">كل ما في هذا الموقع محفوظ في مستودع GitHub: ملفات جداول (CSV) ونصوص (Markdown). لا حاجة إلى أي برنامج: المتصفح يكفي.</p>
+
+    <nav class="toc" aria-label="المحتوى">
+      <a href="#hisab">1. الحساب</a><a href="#istimara">2. الاستمارات</a><a href="#taadil">3. تعديل جدول</a>
+      <a href="#excel">4. العمل في Excel</a><a href="#bitaqa">5. بطاقة قراءة</a><a href="#waraqa">6. ورقة</a>
+      <a href="#niqash">7. النقاش</a><a href="#munassiq">8. دور المنسق</a><a href="#asila">أسئلة متكررة</a>
+    </nav>
+
+    <article class="guide" id="hisab">
+      <h2>1. إنشاء حساب والانضمام إلى المستودع</h2>
+      <ol>
+        <li>أنشئ حسابا مجانيا على <a href="https://github.com/signup" target="_blank" rel="noopener">github.com</a>.</li>
+        <li>أرسل اسم المستخدم إلى المنسق ليضيفك إلى المستودع (Settings ← Collaborators).</li>
+        <li>اقبل الدعوة التي تصلك في البريد الإلكتروني. بعدها يمكنك تعديل الملفات مباشرة.</li>
+      </ol>
+      <p class="note">بدون انضمام، يمكنك المساهمة عبر الاستمارات فقط (يكفي حساب GitHub).</p>
+    </article>
+
+    <article class="guide" id="istimara">
+      <h2>2. الاستمارات: الطريقة الأسهل</h2>
+      <p>اختر الاستمارة المناسبة، واملأ الحقول، ثم اضغط «Create». يراجعها المنسق ويضيفها إلى الملف، ثم يغلقها.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/elmechtiai-crypto/bureau-etudes-infrastructure/issues/new?template=indicateur.yml" target="_blank" rel="noopener">إضافة مؤشر ↗</a>
+        <a class="btn primary" href="https://github.com/elmechtiai-crypto/bureau-etudes-infrastructure/issues/new?template=projet.yml" target="_blank" rel="noopener">إضافة مشروع ↗</a>
+        <a class="btn primary" href="https://github.com/elmechtiai-crypto/bureau-etudes-infrastructure/issues/new?template=fiche.yml" target="_blank" rel="noopener">بطاقة قراءة ↗</a>
+        <a class="btn primary" href="https://github.com/elmechtiai-crypto/bureau-etudes-infrastructure/issues/new?template=sujet.yml" target="_blank" rel="noopener">اقتراح موضوع ↗</a>
+      </div>
+    </article>
+
+    <article class="guide" id="taadil">
+      <h2>3. تعديل جدول مباشرة (للأعضاء)</h2>
+      <ol>
+        <li>في صفحة الجدول على الموقع، اضغط «تعديل الملف على GitHub».</li>
+        <li>أضف سطرا جديدا في آخر الملف. افصل بين الخانات بفاصلة لاتينية <code>,</code> واترك الخانة الفارغة بين فاصلتين.</li>
+        <li>إن احتوت خانة على فاصلة، ضعها بين علامتي تنصيص: <code>"الماء، والكهرباء"</code>.</li>
+        <li>اضغط «Commit changes…»، واكتب جملة قصيرة تصف التعديل، ثم «Commit changes».</li>
+        <li>يتحدث الموقع بعد دقيقة أو دقيقتين.</li>
+      </ol>
+      <p>ترتيب الخانات في كل سطر هو ترتيب العناوين في السطر الأول. مثال لسطر في ملف المؤشرات:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الخانة</th><th>مثال</th></tr></thead>
+          <tbody>
+            <tr><td>المعرف</td><td>I001</td></tr>
+            <tr><td>القطاع</td><td>الماء</td></tr>
+            <tr><td>المؤشر</td><td>اسم المؤشر</td></tr>
+            <tr><td>القيمة · الوحدة</td><td>القيمة بالأرقام · في المائة، كلم، مليون درهم…</td></tr>
+            <tr><td>السنة · المجال</td><td>2024 · وطني</td></tr>
+            <tr><td>المصدر · رابط المصدر</td><td>الوثيقة والجهة والصفحة · https://…</td></tr>
+            <tr><td>الوضع · ملاحظات</td><td>معطى رسمي · (اختياري)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="guide" id="excel">
+      <h2>4. العمل في Excel</h2>
+      <ol>
+        <li>حمّل الملف من الموقع (زر «تحميل الملف»). يفتحه Excel بالحروف العربية.</li>
+        <li>عدّله، ثم احفظه عبر «حفظ باسم» بصيغة <b>CSV UTF-8</b>، بالاسم نفسه.</li>
+        <li>على GitHub، افتح مجلد <code>data</code> ← «Add file» ← «Upload files»، وارفع الملف ليحل محل القديم.</li>
+      </ol>
+      <p class="note">تجنب أن يعمل شخصان على الملف نفسه في الوقت نفسه بـ Excel: آخر رفع يمحو ما قبله. الاستمارات والتعديل المباشر لا يطرحان هذا المشكل.</p>
+    </article>
+
+    <article class="guide" id="bitaqa">
+      <h2>5. كتابة بطاقة قراءة</h2>
+      <p>إما عبر استمارة «بطاقة قراءة»، أو مباشرة:</p>
+      <ol>
+        <li>في مجلد <code>fiches</code>: «Add file» ← «Create new file».</li>
+        <li>سمّ الملف بحروف لاتينية، مثال: <code>L01-rapport-eep-2027.md</code>، وانسخ فيه <a href="lire.html?f=fiches%2F_modele.md">النموذج</a>.</li>
+        <li>املأ العناصر الخمسة في نصف صفحة، ثم «Commit changes».</li>
+        <li>في <code>data/lectures.csv</code>، ضع مسار الملف في عمود «البطاقة». تصبح البطاقة مقروءة في صفحة المكتبة.</li>
+      </ol>
+    </article>
+
+    <article class="guide" id="waraqa">
+      <h2>6. كتابة ورقة</h2>
+      <ol>
+        <li>اختر موضوعا من <a href="awraq.html">قائمة المواضيع</a>، وضع اسمك في عمود «الكاتب» وغيّر الحالة إلى «مختار».</li>
+        <li>في مجلد <code>awraq</code>، أنشئ ملفا من <a href="lire.html?f=awraq%2F_modele.md">نموذج الورقة</a>، مثال: <code>S01-eau-rurale.md</code>.</li>
+        <li>اكتب على مراحل، وحدّث الحالة في كل مرحلة: جمع المعطيات، ورقة أولى، نقاش جماعي، ورقة مراجعة، معتمدة.</li>
+        <li>ضع مسار الملف في عمود «الورقة» ليظهر رابط القراءة.</li>
+      </ol>
+      <p class="note">تفضل الكتابة في Word؟ ارفع الملف إلى مجلد <code>awraq</code> وضع مساره في عمود «الورقة»: يظهر رابط تحميله.</p>
+    </article>
+
+    <article class="guide" id="niqash">
+      <h2>7. النقاش</h2>
+      <p>للأسئلة والأفكار والملاحظات على الأوراق: فضاء <a href="https://github.com/elmechtiai-crypto/bureau-etudes-infrastructure/discussions" target="_blank" rel="noopener">النقاش ↗</a>. موضوع لكل ورقة أو قراءة، والردود تحت الموضوع.</p>
+    </article>
+
+    <article class="guide" id="munassiq">
+      <h2>8. دور المنسق</h2>
+      <ul>
+        <li>يراجع الاستمارات: يتحقق من المصدر والسنة والوضع، ثم ينقل السطر إلى الملف ويغلق الطلب.</li>
+        <li>يحدّث ملف الاجتماعات (التاريخ، جدول الأعمال، الخلاصات) وملف المهام بعد كل اجتماع.</li>
+        <li>يضيف الأعضاء الجدد إلى المستودع.</li>
+      </ul>
+    </article>
+
+    <article class="guide" id="asila">
+      <h2>أسئلة متكررة</h2>
+      <details><summary>من يرى هذا الموقع؟</summary><p>الموقع عمومي لمن يملك الرابط، لكنه غير مفهرس في محركات البحث. لا تضع فيه معطيات شخصية ولا وثائق داخلية.</p></details>
+      <details><summary>أخطأت في تعديل. ماذا أفعل؟</summary><p>لا شيء يضيع: GitHub يحفظ كل النسخ. أخبر المنسق، أو افتح «History» في الملف وارجع إلى النسخة السابقة.</p></details>
+      <details><summary>لماذا لا يظهر تعديلي في الموقع؟</summary><p>انتظر دقيقتين ثم أعد تحميل الصفحة. إن بقي الجدول فارغا، فقد يكون في الملف خطأ في الفواصل أو علامات التنصيص.</p></details>
+      <details><summary>رقم وجدته في مقال صحفي، هل أضيفه؟</summary><p>نعم، مع ذكر المقال مصدرا، ووضع «تقدير» إلى أن نجد المصدر الرسمي.</p></details>
+    </article>
+  </div>
+</section>
+
+</main>
+<script src="assets/common.js"></script>
+</body>
+</html>

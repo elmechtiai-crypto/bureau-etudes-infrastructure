@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>المكتبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="kicker">القراءة المشتركة</p>
+    <h1 class="h1s">المكتبة</h1>
+    <p class="sub">نقرأ ونلخص ونناقش: عرض من 3 إلى 5 دقائق يقدمه عضو بالتناوب، ثم نقاش من 10 إلى 15 دقيقة، ثم بطاقة قراءة من نصف صفحة تُحفظ هنا.</p>
+    <div class="fiche-box">
+      <h3>بطاقة القراءة: خمسة عناصر</h3>
+      <ol class="plain cols">
+        <li>الفكرة الرئيسية</li>
+        <li>المعطيات المفيدة، بمصدرها وسنتها</li>
+        <li>ما تفترضه الوثيقة أو تدافع عنه: القراءة النقدية</li>
+        <li>الصلة بموضوع المكتب</li>
+        <li>سؤال للنقاش</li>
+      </ol>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/elmechtiai-crypto/bureau-etudes-infrastructure/issues/new?template=fiche.yml" target="_blank" rel="noopener">كتابة بطاقة عبر استمارة ↗</a>
+        <a class="btn" href="lire.html?f=fiches%2F_modele.md">نموذج البطاقة</a>
+      </div>
+    </div>
+    <div id="lib"></div>
+  </div>
+</section>
+
+</main>
+<script src="assets/common.js"></script>
+<script>
+tabs(document.getElementById("lib"), [
+  { id: "lectures", label: "القراءات", build: p => dataTable(p, {
+      file: "data/lectures.csv", filters: ["النوع", "الحالة"], tags: ["الحالة"], links: ["البطاقة"], form: "fiche.yml" }) },
+  { id: "sources", label: "مصادر المعطيات", build: p => {
+      p.appendChild(el("p", "sub", "أين نجد المعطيات الرسمية؟ المواقع الرئيسية للجهات المعنية، للبحث فيها عن التقارير والإحصاءات."));
+      const d = el("div"); p.appendChild(d);
+      dataTable(d, { file: "data/sources.csv", filters: ["القطاع"], links: ["الرابط"] });
+  } },
+]);
+</script>
+</body>
+</html>
