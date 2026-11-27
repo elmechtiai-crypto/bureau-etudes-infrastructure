@@ -225,6 +225,18 @@ code { background: var(--beige); padding: 1px 6px; border-radius: 4px; font-size
 /* Bibliotheque */
 .fiche-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 28px; }
 .tab-panel .sub { margin-bottom: 12px; }
+.h3.group { margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--rust); }
+.reading .h3.group:first-child { margin-top: 8px; }
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 8px; }
+.doc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.doc.first { border: 2px solid var(--gold); background: #fff8ec; }
+.doc h4 { margin: 0; font-family: var(--head); font-size: 16px; line-height: 1.6; }
+.doc-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.doc-id { margin-right: auto; color: var(--muted); font-size: 13px; direction: ltr; }
+.doc-meta { margin: 0; color: var(--rust); font-size: 13.5px; }
+.doc-why { margin: 0; font-size: 15px; color: var(--ink); }
+.doc-acts { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.btn.small { padding: 6px 12px; font-size: 14px; }
 
 /* Travail en commun */
 .meetings { display: grid; gap: 14px; }

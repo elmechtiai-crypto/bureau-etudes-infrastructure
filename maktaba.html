@@ -39,9 +39,78 @@
 </main>
 <script src="assets/common.js"></script>
 <script>
+// Liste de lecture en cartes, groupees par type
+const ORDER = ["تقرير مؤسساتي مغربي", "دراسة دولية عن المغرب", "مرجع منهجي", "مرجع نقدي", "معطيات قطاعية"];
+const PRIO = { "أولى": 0, "أساسية": 1, "تكميلية": 2 };
+const rank = t => (ORDER.indexOf(t) < 0 ? 99 : ORDER.indexOf(t));
+function readingList(p) {
+  const bar = el("div", "toolbar");
+  const search = el("input");
+  search.type = "search"; search.placeholder = "بحث في الوثائق…"; search.setAttribute("aria-label", "بحث");
+  bar.appendChild(search);
+  const sels = ["النوع", "المحور", "الأولوية"].map(col => {
+    const s = el("select"); s.dataset.col = col; s.setAttribute("aria-label", col); bar.appendChild(s); return s;
+  });
+  const count = el("span", "rows"); bar.appendChild(count);
+  const box = el("div", "reading");
+  const acts = el("div", "db-actions");
+  acts.appendChild(link("اقتراح وثيقة أو بطاقة قراءة ↗", GH + "/issues/new?template=fiche.yml", true)).className = "btn primary";
+  acts.appendChild(link("تعديل القائمة على GitHub ↗", GH + "/edit/main/data/lectures.csv", true)).className = "btn";
+  const dl = acts.appendChild(link("تحميل القائمة (CSV)", "data/lectures.csv")); dl.className = "btn"; dl.setAttribute("download", "");
+  p.append(bar, box, acts);
+
+  let data = [];
+  function render() {
+    const q = search.value.trim().toLowerCase();
+    const list = data.filter(d => sels.every(s => !s.value || d[s.dataset.col] === s.value) &&
+      (!q || Object.values(d).join(" ").toLowerCase().includes(q)));
+    box.innerHTML = "";
+    count.textContent = list.length + " من " + data.length + " وثيقة";
+    const types = [...new Set(list.map(d => d["النوع"]))]
+      .sort((a, b) => rank(a) - rank(b));
+    if (!list.length) box.appendChild(el("p", "empty", "لا توجد وثائق لهذا البحث."));
+    types.forEach(t => {
+      box.appendChild(el("h3", "h3 group", t));
+      const grid = el("div", "docs");
+      list.filter(d => d["النوع"] === t)
+        .sort((a, b) => (PRIO[a["الأولوية"]] ?? 9) - (PRIO[b["الأولوية"]] ?? 9))
+        .forEach(d => {
+          const c = el("article", "doc" + (d["الأولوية"] === "أولى" ? " first" : ""));
+          const top = el("div", "doc-tags");
+          top.appendChild(tag(d["الأولوية"]));
+          top.appendChild(tag(d["الحالة"]));
+          top.appendChild(el("span", "doc-id", d["المعرف"]));
+          c.appendChild(top);
+          c.appendChild(el("h4", null, d["الوثيقة"]));
+          c.appendChild(el("p", "doc-meta", [d["الجهة المصدرة"], d["السنة"], d["اللغة"]].filter(Boolean).join(" · ")));
+          c.appendChild(el("p", "doc-why", d["لماذا نقرؤها"]));
+          const a = el("div", "doc-acts");
+          if (d["الرابط"]) a.appendChild(link("فتح الوثيقة ↗", d["الرابط"], true)).className = "btn small primary";
+          if (d["البطاقة"]) { const f = fileHref(d["البطاقة"]); a.appendChild(link("بطاقة القراءة", f.href, f.ext)).className = "btn small"; }
+          if (d["تاريخ العرض"]) a.appendChild(el("span", "muted", "العرض: " + d["تاريخ العرض"]));
+          c.appendChild(a);
+          grid.appendChild(c);
+        });
+      box.appendChild(grid);
+    });
+  }
+  load("data/lectures.csv").then(s => {
+    data = s.data;
+    sels.forEach(sel => {
+      const col = sel.dataset.col;
+      const o = el("option", null, col + ": الكل"); o.value = ""; sel.appendChild(o);
+      [...new Set(data.map(d => d[col]).filter(Boolean))].forEach(v => { const x = el("option", null, v); x.value = v; sel.appendChild(x); });
+    });
+    render();
+  }).catch(() => box.appendChild(el("p", "empty", "تعذر تحميل القائمة.")));
+  search.addEventListener("input", render);
+  sels.forEach(s => s.addEventListener("change", render));
+}
+
 tabs(document.getElementById("lib"), [
-  { id: "lectures", label: "القراءات", build: p => dataTable(p, {
-      file: "data/lectures.csv", filters: ["النوع", "الحالة"], tags: ["الحالة"], links: ["البطاقة"], form: "fiche.yml" }) },
+  { id: "lectures", label: "قائمة القراءة", build: readingList },
+  { id: "jadwal", label: "جدول القراءات", build: p => dataTable(p, {
+      file: "data/lectures.csv", filters: ["النوع", "الحالة"], tags: ["الحالة", "الأولوية"], links: ["الرابط", "البطاقة"], form: "fiche.yml" }) },
   { id: "sources", label: "مصادر المعطيات", build: p => {
       p.appendChild(el("p", "sub", "أين نجد المعطيات الرسمية؟ المواقع الرئيسية للجهات المعنية، للبحث فيها عن التقارير والإحصاءات."));
       const d = el("div"); p.appendChild(d);
