@@ -19,7 +19,7 @@
     <h1 class="h1s">أهداف المكتب وتصوره للبنيات التحتية</h1>
     <div class="viewer" id="viewer">
       <div class="stage">
-        <img id="slide" src="assets/slides/s1.jpg" alt="الشريحة 1" width="1600" height="900" title="تكبير">
+        <img id="slide" src="assets/slides/s1.png" alt="الشريحة 1" width="3200" height="1800" title="تكبير">
       </div>
       <div class="controls">
         <button class="ctl" id="prev" aria-label="الشريحة السابقة">→</button>
@@ -136,14 +136,14 @@
   for (let i = 1; i <= N; i++) {
     const b = el("button");
     b.setAttribute("aria-label", "الشريحة " + i);
-    const t = el("img"); t.src = "assets/slides/s" + i + ".jpg"; t.alt = ""; t.loading = "lazy";
+    const t = el("img"); t.src = "assets/slides/t" + i + ".jpg"; t.alt = ""; t.loading = "lazy";
     b.appendChild(t);
     b.addEventListener("click", () => go(i));
     thumbs.appendChild(b); btns.push(b);
   }
   function go(n) {
     cur = Math.min(N, Math.max(1, n));
-    img.src = "assets/slides/s" + cur + ".jpg";
+    img.src = "assets/slides/s" + cur + ".png";
     img.alt = "الشريحة " + cur;
     count.textContent = cur + " / " + N;
     prev.disabled = cur === 1; next.disabled = cur === N;
@@ -189,7 +189,7 @@
     if (Math.abs(dx) > 40) go(cur + (dx > 0 ? 1 : -1));
     x0 = null;
   });
-  for (let i = 2; i <= N; i++) new Image().src = "assets/slides/s" + i + ".jpg";
+  for (let i = 2; i <= N; i++) new Image().src = "assets/slides/s" + i + ".png";
   go(1);
 })();
 </script>
