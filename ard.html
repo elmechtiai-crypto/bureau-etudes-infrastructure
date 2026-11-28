@@ -17,15 +17,15 @@
   <div class="wrap">
     <p class="kicker">نسخة 27 نونبر 2026</p>
     <h1 class="h1s">أهداف المكتب وتصوره للبنيات التحتية</h1>
-    <p class="sub">عشر شرائح. استعمل الأسهم، أو لوحة المفاتيح، أو مرر بإصبعك على الهاتف.</p>
-    <div class="viewer">
+    <div class="viewer" id="viewer">
       <div class="stage">
-        <img id="slide" src="assets/slides/s1.jpg" alt="الشريحة 1" width="1600" height="900">
+        <img id="slide" src="assets/slides/s1.jpg" alt="الشريحة 1" width="1600" height="900" title="تكبير">
       </div>
       <div class="controls">
         <button class="ctl" id="prev" aria-label="الشريحة السابقة">→</button>
         <span class="count" id="count">1 / 10</span>
         <button class="ctl" id="next" aria-label="الشريحة التالية">←</button>
+        <button class="zoom" id="zoom" aria-label="تكبير الشرائح">⛶ تكبير</button>
       </div>
       <div class="thumbs" id="thumbs"></div>
     </div>
@@ -156,7 +156,31 @@
     if (e.target.closest("input, select, textarea")) return;
     if (e.key === "ArrowLeft") go(cur + 1);
     if (e.key === "ArrowRight") go(cur - 1);
+    if (e.key === "Escape" && big) closeBig();
   });
+
+  // Agrandissement : plein ecran si le navigateur le permet, sinon affichage sur toute la fenetre
+  const viewer = document.getElementById("viewer"), zoom = document.getElementById("zoom");
+  let big = false;
+  function openBig() {
+    big = true;
+    viewer.classList.add("big");
+    document.body.classList.add("noscroll");
+    zoom.textContent = "✕ إغلاق";
+    zoom.setAttribute("aria-label", "إغلاق التكبير");
+    if (viewer.requestFullscreen) viewer.requestFullscreen().catch(() => {});
+  }
+  function closeBig() {
+    big = false;
+    viewer.classList.remove("big");
+    document.body.classList.remove("noscroll");
+    zoom.textContent = "⛶ تكبير";
+    zoom.setAttribute("aria-label", "تكبير الشرائح");
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+  zoom.addEventListener("click", () => (big ? closeBig() : openBig()));
+  img.addEventListener("click", () => { if (!big) openBig(); });
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && big) closeBig(); });
   let x0 = null;
   img.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
   img.addEventListener("touchend", e => {

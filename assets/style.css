@@ -73,6 +73,22 @@ h2 { font-family: var(--head); font-size: clamp(24px, 3.4vw, 30px); line-height:
   background: var(--gold); color: var(--ink); font-size: 20px; font-weight: 700;
 }
 .ctl:disabled { opacity: .35; cursor: default; }
+.stage img { cursor: zoom-in; }
+.zoom {
+  position: absolute; left: 0; font: inherit; font-size: 14px; cursor: pointer;
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; padding: 6px 12px;
+}
+.zoom:hover { background: rgba(255,255,255,.12); }
+.controls { position: relative; }
+/* Mode agrandi */
+body.noscroll { overflow: hidden; }
+.viewer.big {
+  position: fixed; inset: 0; z-index: 100; border-radius: 0; padding: 12px;
+  display: flex; flex-direction: column; background: #111a1e;
+}
+.viewer.big .stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.viewer.big .stage img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; cursor: default; }
+.viewer.big .thumbs { display: none; }
 .count { color: #fff; min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
 .thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 2px; }
 .thumbs button { flex: 0 0 auto; padding: 0; border: 2px solid transparent; border-radius: 4px; background: none; cursor: pointer; opacity: .6; }
